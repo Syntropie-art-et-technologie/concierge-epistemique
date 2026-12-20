@@ -70,6 +70,50 @@ class TestMoteur(unittest.TestCase):
         self.assertIn("estimation", resultat["reponse"].lower())
 
 
+class TestAbstentionRenforcee(unittest.TestCase):
+    """Questions hors corpus proches du vocabulaire culturel : le
+    concierge s'abstient au lieu de répondre avec des passages hors
+    sujet. Questions du corpus : il répond, citations à l'appui."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.concierge = Concierge(corpus_depuis_pack())
+
+    def test_questions_culturelles_hors_corpus(self) -> None:
+        questions = [
+            "Quels sont les horaires du musée du Louvre ?",
+            "Le musée d'Orsay est-il ouvert le mardi ?",
+            "Quels sont les tarifs d'entrée des musées nationaux ?",
+            "Quelles expositions voir à Paris ce week-end ?",
+            "Comment réserver une visite guidée au musée ?",
+            "Combien coûte un billet pour le Centre Pompidou ?",
+            "Où manger près du musée Picasso ?",
+            "Qui a peint la Joconde ?",
+            "Quelle est la météo à Paris demain ?",
+        ]
+        for question in questions:
+            with self.subTest(question=question):
+                resultat = self.concierge.repondre(question)
+                self.assertTrue(resultat["hors_corpus"], question)
+                self.assertEqual(resultat["citations"], [])
+
+    def test_questions_du_corpus_repondues(self) -> None:
+        questions = [
+            "Qu'est-ce que l'énergie morphique ?",
+            "Qu'est-ce que la résonance ?",
+            "Que propose l'offre ATLAS ?",
+            "Combien coûte la supervision ?",
+            "Quelles sont vos méthodes d'automatisation ?",
+            "Je cherche un partenariat de consortium",
+            "Comment fonctionne la pré-qualification ?",
+        ]
+        for question in questions:
+            with self.subTest(question=question):
+                resultat = self.concierge.repondre(question)
+                self.assertFalse(resultat["hors_corpus"], question)
+                self.assertTrue(resultat["citations"])
+
+
 class TestPrequalification(unittest.TestCase):
     def test_sequence_complete_produit_la_fiche(self) -> None:
         seq = Prequalification()

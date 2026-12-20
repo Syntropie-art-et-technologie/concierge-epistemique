@@ -76,6 +76,10 @@ class Corpus:
         self._n = n
         self._frequences = frequences
 
+    def jetons_de(self, unite: Unite) -> set[str]:
+        """Ensemble des jetons d'une unité (titre + texte)."""
+        return set(self._frequences[self.unites.index(unite)].keys())
+
     def rechercher(
         self, question: str, mode: str | None = None, top_k: int = 3
     ) -> list[tuple[Unite, float]]:
