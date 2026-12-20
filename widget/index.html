@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concierge épistémique — Syntropie</title>
+<link rel="stylesheet" href="concierge.css">
+</head>
+<body>
+<section class="concierge" aria-label="Concierge épistémique de Syntropie">
+  <h2>Entrer dans la réalité de Syntropie</h2>
+  <p class="concierge-accroche">
+    Syntropie vend une possibilité : l'articulation avec son système —
+    un organisme de recherche-création où des concepts, une cartographie,
+    dix machines, un réseau de relations et un programme de recherche
+    travaillent ensemble. Cette articulation porte un nom d'œuvre :
+    la sculpture cybernétique, le système relationnel rendu accessible
+    aux participants. Le produit est l'expérience syntropique — entrer
+    dans le système relationnel lui-même — et ce concierge en est la
+    porte d'accès et le premier niveau : posez votre question, il répond
+    depuis les textes, les méthodes et les offres du système, en citant
+    ses sources. Un accès participant à l'expérience, à prix en
+    estimation, est en préparation.
+  </p>
+  <ol class="concierge-echelle">
+    <li><strong>Articulation par le dialogue</strong> — ce concierge :
+      entrer dans les concepts et la réalité épistémique de Syntropie.</li>
+    <li><strong>Articulation par le diagnostic</strong> — ATLAS :
+      cartographier votre système et le relier aux méthodes du nôtre.</li>
+    <li><strong>Articulation par le projet</strong> — FLUX et les méthodes :
+      construire ensemble, votre système articulé au nôtre.</li>
+    <li><strong>Articulation continue</strong> — CONTROL et les abonnements :
+      une relation durable, supervisée, qui alimente les deux systèmes.</li>
+  </ol>
+  <label>
+    Mode d'interaction
+    <select id="concierge-mode">
+      <option value="auto">Libre — le concierge choisit le mode</option>
+      <option value="conceptuel">Dialogue conceptuel</option>
+      <option value="offres">Méthodes et offres</option>
+      <option value="prequalification">Pré-qualification de diagnostic (ATLAS)</option>
+      <option value="partenariats">Articulation et partenariats — trouver son niveau</option>
+    </select>
+  </label>
+  <label>
+    Votre question
+    <textarea id="concierge-question" rows="3"
+      placeholder="Qu'est-ce que l'énergie morphique ? Que propose l'offre ATLAS ?"></textarea>
+  </label>
+  <label class="concierge-consentement">
+    <input type="checkbox" id="concierge-consentement">
+    Je consens à ce que cet échange nourrisse la mémoire de Syntropie
+    (sans consentement, seul un compteur anonyme est conservé).
+  </label>
+  <button id="concierge-envoi" type="button" disabled>Dialoguer</button>
+  <pre id="concierge-reponse" aria-live="polite"></pre>
+  <p class="concierge-pied">
+    Hors corpus, le concierge le dit et vous dirige vers un échange avec
+    Jackson : syntropie.art@gmail.com. Les prix cités sont des estimations,
+    validées par Jackson avant tout engagement.
+  </p>
+</section>
+<script src="concierge.js"></script>
+</body>
+</html>
